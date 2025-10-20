@@ -24,6 +24,8 @@ import {
   CartesianGrid,
   XAxis,
   YAxis,
+  Area,
+  AreaChart,
   Pie,
   PieChart,
   Cell,
@@ -56,6 +58,27 @@ const cards = [
   { brand: "Visa", name: "Rainer Yaeger", last4: "3456" },
   { brand: "MasterCard", name: "Mikasa Ackerman", last4: "3456" },
   { brand: "MasterCard", name: "Mikasa Ackerman", last4: "3456" },
+];
+
+// Additional demo data
+const cashflowData = [
+  { name: "Jan", income: 8_000, expense: 5_200 },
+  { name: "Feb", income: 12_000, expense: 8_100 },
+  { name: "Mar", income: 11_000, expense: 7_400 },
+  { name: "Apr", income: 14_056, expense: 9_000 },
+  { name: "May", income: 9_000, expense: 6_700 },
+  { name: "Jun", income: 12_500, expense: 8_000 },
+  { name: "Jul", income: 13_500, expense: 9_200 },
+  { name: "Aug", income: 11_800, expense: 7_800 },
+  { name: "Sep", income: 9_500, expense: 6_900 },
+];
+
+const topMerchants: { vendor: string; count: number; total: number }[] = [
+  { vendor: "Adobe", count: 5, total: 159.95 },
+  { vendor: "Fiverr", count: 2, total: 64.0 },
+  { vendor: "Apple iCloud", count: 6, total: 23.94 },
+  { vendor: "Upwork", count: 1, total: 1800 },
+  { vendor: "Dribbble", count: 3, total: 45.0 },
 ];
 
 type Tx = { name: string; date: string; amount: number; status: "success"|"pending"|"completed"; type: "income"|"subscription"|"purchase" };
@@ -373,6 +396,64 @@ export default function AccountsPage() {
           </Card>
         </div>
       </div>
+      </div>
+      {/* Bottom row: Cash flow + Top merchants */}
+      <div className="mx-auto mt-6 grid w-full max-w-[1440px] grid-cols-1 gap-6 md:grid-cols-2 px-5 md:px-8 lg:px-10">
+        <Card>
+          <CardHeader className="pb-2">
+            <div className="flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-violet-500" />
+              <CardTitle className="text-base">Cash Flow</CardTitle>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <ChartContainer
+              config={{
+                income: { label: "Income", color: "#a78bfa" },
+                expense: { label: "Expense", color: "#fda4af" },
+              }}
+              className="h-[220px] w-full"
+            >
+              <AreaChart data={cashflowData}>
+                <CartesianGrid vertical={false} strokeDasharray="3 3" />
+                <XAxis dataKey="name" tickLine={false} axisLine={false} tickMargin={8} tick={{ fontSize: 12, fill: "#6b7280" }} />
+                <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: "#6b7280" }} tickFormatter={(v)=>`$${(v/1000).toFixed(0)}k`} />
+                <Area type="monotone" dataKey="income" stroke="#a78bfa" fill="#a78bfa" fillOpacity={0.25} strokeWidth={2} />
+                <Area type="monotone" dataKey="expense" stroke="#fda4af" fill="#fda4af" fillOpacity={0.25} strokeWidth={2} />
+                <ChartTooltip content={<ChartTooltipContent />} />
+                <ChartLegend content={<ChartLegendContent />} />
+              </AreaChart>
+            </ChartContainer>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-2">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-violet-500" />
+                <CardTitle className="text-base">Top Merchants</CardTitle>
+              </div>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-12 px-1 text-xs font-medium text-muted-foreground mb-2">
+              <div className="col-span-6">Vendor</div>
+              <div className="col-span-3 text-right">Count</div>
+              <div className="col-span-3 text-right">Total</div>
+            </div>
+            <Separator className="mb-2" />
+            <div className="space-y-2">
+              {topMerchants.map((m) => (
+                <div key={m.vendor} className="grid grid-cols-12 items-center rounded-md px-1 py-2 hover:bg-muted/30">
+                  <div className="col-span-6 text-sm">{m.vendor}</div>
+                  <div className="col-span-3 text-right text-sm text-muted-foreground">{m.count}</div>
+                  <div className="col-span-3 text-right font-mono text-sm">${m.total.toFixed(2)}</div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );
