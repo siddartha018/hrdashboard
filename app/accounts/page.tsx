@@ -235,7 +235,7 @@ export default function AccountsPage() {
                   <ChartLegend content={<ChartLegendContent />} />
                 </BarChart>
               </ChartContainer>
-              <div className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2">
+              <div className="pointer-events-none absolute left-9 top-19  -translate-y-1/2">
                 <span className="rounded-full bg-violet-600 px-2 py-1 text-[10px] font-medium text-white shadow-sm">Avg</span>
               </div>
             </div>
