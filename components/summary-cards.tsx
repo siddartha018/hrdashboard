@@ -10,41 +10,41 @@ export function SummaryCards() {
       title: "Sanction",
       value: "7,000",
       icon: Users,
-      iconColor: "text-blue-600 dark:text-blue-400",
-      bgGradient: "from-blue-50 to-blue-100 dark:from-blue-950/50 dark:to-blue-900/30",
-      borderColor: "border-blue-200 dark:border-blue-800",
+      iconColor: "text-violet-600 dark:text-violet-400",
+      bgGradient: "from-violet-50 to-violet-100 dark:from-violet-950/50 dark:to-violet-900/30",
+      borderColor: "border-violet-200 dark:border-violet-800",
       trend: "+12%",
-      trendColor: "text-green-600 dark:text-green-400"
+      trendColor: "text-emerald-600 dark:text-emerald-400"
     },
     {
       title: "Active Employees",
       value: "5,400",
       icon: FileText,
-      iconColor: "text-yellow-600 dark:text-yellow-400",
-      bgGradient: "from-yellow-50 to-yellow-100 dark:from-yellow-950/50 dark:to-yellow-900/30",
-      borderColor: "border-yellow-200 dark:border-yellow-800",
+      iconColor: "text-violet-500 dark:text-violet-300",
+      bgGradient: "from-violet-50/80 to-violet-100/80 dark:from-violet-950/40 dark:to-violet-900/20",
+      borderColor: "border-violet-200/80 dark:border-violet-800/80",
       trend: "+8%",
-      trendColor: "text-green-600 dark:text-green-400"
+      trendColor: "text-emerald-600 dark:text-emerald-400"
     },
     {
       title: "Deficiency",
       value: "1,600",
       icon: AlertTriangle,
-      iconColor: "text-red-600 dark:text-red-400",
-      bgGradient: "from-red-50 to-red-100 dark:from-red-950/50 dark:to-red-900/30",
-      borderColor: "border-red-200 dark:border-red-800",
+      iconColor: "text-violet-700 dark:text-violet-300",
+      bgGradient: "from-violet-100 to-violet-200 dark:from-violet-900/60 dark:to-violet-800/40",
+      borderColor: "border-violet-300 dark:border-violet-700",
       trend: "-5%",
-      trendColor: "text-green-600 dark:text-green-400"
+      trendColor: "text-red-600 dark:text-red-400"
     },
     {
       title: "Deficiency %",
       value: "22.3%",
       icon: TrendingUp,
-      iconColor: "text-green-600 dark:text-green-400",
-      bgGradient: "from-green-50 to-green-100 dark:from-green-950/50 dark:to-green-900/30",
-      borderColor: "border-green-200 dark:border-green-800",
+      iconColor: "text-violet-600 dark:text-violet-400",
+      bgGradient: "from-violet-50 to-violet-100 dark:from-violet-950/50 dark:to-violet-900/30",
+      borderColor: "border-violet-200 dark:border-violet-800",
       trend: "-2.1%",
-      trendColor: "text-green-600 dark:text-green-400"
+      trendColor: "text-red-600 dark:text-red-400"
     }
   ]
 
